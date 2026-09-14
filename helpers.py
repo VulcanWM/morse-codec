@@ -37,21 +37,61 @@ def morse_to_audio(morse, unit_length):
 
 def audio_to_morse(file_name):
     sample_rate, audio = load_file(file_name)
-    units = int(len(audio) / sample_rate / UNIT)
-    samples_per_unit = int(sample_rate * UNIT)
-    unit_values = ""
-    for i in range(units):
-        samples = audio[i*samples_per_unit:(i+1)*samples_per_unit]
+
+    window_duration = 0.005
+    window_size = int(sample_rate * window_duration)
+
+    states = []
+
+    for i in range(0, len(audio), window_size):
+        samples = audio[i:i + window_size]
+
         total = 0
         for sample in samples:
             total += abs(int(sample))
-        if total == 0:
-            unit_values += "0"
+
+        if total > 0:
+            states.append(1)
         else:
-            unit_values += "1"
-    unit_values = unit_values.replace("0000000", " / ")
-    unit_values = unit_values.replace("000", " ")
-    unit_values = unit_values.replace("111", "-")
-    unit_values = unit_values.replace("1", ".")
-    unit_values = unit_values.replace("0", "")
-    return unit_values
+            states.append(0)
+
+    runs = []
+
+    current_state = states[0]
+    length = 1
+
+    for state in states[1:]:
+        if state == current_state:
+            length += 1
+        else:
+            runs.append((current_state, length))
+            current_state = state
+            length = 1
+
+    runs.append((current_state, length))
+
+    durations = [
+        length * window_duration
+        for state, length in runs
+    ]
+
+    unit_length = min(durations)
+
+    morse = ""
+
+    for state, length in runs:
+        duration = length * window_duration
+        units = round(duration / unit_length)
+
+        if state == 1:
+            if units <= 1:
+                morse += "."
+            else:
+                morse += "-"
+        else:
+            if units >= 7:
+                morse = " / "
+            elif units >= 3:
+                morse += " "
+
+    return morse
