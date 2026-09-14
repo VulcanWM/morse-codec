@@ -1,4 +1,4 @@
-from sound import silence, tone, UNIT, load_file
+from sound import silence, tone, load_file, UNIT
 import numpy as np
 from mapping import encode_conversion, decode_conversion
 
@@ -16,22 +16,22 @@ def morse_to_text(morse):
         output += decode_conversion[char_code]
     return output
 
-def morse_to_audio(morse):
+def morse_to_audio(morse, unit_length):
     audio = []
 
     symbols = morse.split(" ")
 
     for symbol in symbols:
         if symbol == "/":
-            audio.append(silence(4 * UNIT))
+            audio.append(silence(4 * unit_length))
         else:
             for char in symbol:
                 if char == ".":
-                    audio.append(tone(1 * UNIT))
+                    audio.append(tone(1 * unit_length))
                 else:
-                    audio.append(tone(3 * UNIT))
-                audio.append(silence(1 * UNIT))
-            audio.append(silence(2 * UNIT))
+                    audio.append(tone(3 * unit_length))
+                audio.append(silence(1 * unit_length))
+            audio.append(silence(2 * unit_length))
 
     return np.concatenate(audio)
 

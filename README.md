@@ -30,6 +30,11 @@ Encode text into a WAV file:
 python main.py encode "HELLO" hello.wav
 ```
 
+Encode text into a WAV file with a specific unit length:
+```
+python main.py encode "HELLO" hello.wav --unit-length 0.2
+```
+
 Decode a WAV file:
 ```
 python main.py decode hello.wav
