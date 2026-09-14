@@ -6,7 +6,7 @@ def encode_file(text, file_name, unit_length):
     audio = morse_to_audio(morse, unit_length)
     save_file(file_name, audio)
 
-def decode_file(file_name):
-    morse = audio_to_morse(file_name)
+def decode_file(file_name, unit_length=None):
+    morse = audio_to_morse(file_name, unit_length)
     text = morse_to_text(morse)
     return text

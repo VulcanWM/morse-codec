@@ -1,4 +1,4 @@
-from sound import silence, tone, load_file, UNIT
+from sound import silence, tone, load_file
 import numpy as np
 from mapping import encode_conversion, decode_conversion
 
@@ -35,7 +35,7 @@ def morse_to_audio(morse, unit_length):
 
     return np.concatenate(audio)
 
-def audio_to_morse(file_name):
+def audio_to_morse(file_name, unit_length=None):
     sample_rate, audio = load_file(file_name)
 
     window_duration = 0.005
@@ -75,7 +75,8 @@ def audio_to_morse(file_name):
         for state, length in runs
     ]
 
-    unit_length = min(durations)
+    if unit_length is None:
+        unit_length = min(durations)
 
     morse = ""
 
@@ -90,7 +91,7 @@ def audio_to_morse(file_name):
                 morse += "-"
         else:
             if units >= 7:
-                morse = " / "
+                morse += " / "
             elif units >= 3:
                 morse += " "
 

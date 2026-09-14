@@ -10,8 +10,8 @@ def encode(text: str, file_name: str, unit_length: float=UNIT):
     print(f"Done! Check {file_name}")
 
 @app.command()
-def decode(file_name: str):
-    text = decode_file(file_name)
+def decode(file_name: str, unit_length: float | None = None):
+    text = decode_file(file_name, unit_length)
     print(f"Decoded value is: {text}")
 
 if __name__ == "__main__":

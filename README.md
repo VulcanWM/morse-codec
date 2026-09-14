@@ -1,8 +1,8 @@
 # Morse Codec
 
 This is a simple Python project which can run in the CLI, which:
-- encodes text into morse into audio files
-- decodes audio files into morse into text
+- encodes text into Morse into audio files
+- decodes audio files into Morse into text
 
 ## How it works
 
@@ -38,7 +38,12 @@ python main.py encode "HELLO" hello.wav --unit-length 0.2
 ```
 
 ### Decoding
-Decode a WAV file:
+Decode a WAV file with automatic unit length detection:
 ```
 python main.py decode hello.wav
+```
+
+Decode a WAV file with specific unit length:
+```
+python main.py decode hello.wav --unit-length 0.2
 ```
